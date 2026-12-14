@@ -1,4 +1,4 @@
 {
   "description": "Load the SAM mods",
-  "modules": ["./register.js"]
+  "modules": ["./register.ts"]
 }

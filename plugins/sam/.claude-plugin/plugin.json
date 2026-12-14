@@ -1,6 +1,6 @@
 {
   "name": "sam",
-  "description": "SAM, the base layer for Claude Code: answer style, the monitor band, the status line and web research.",
+  "description": "SAM, the base layer for Claude Code: reminders, answer style, the monitor band, the status line and web research.",
   "author": {
     "name": "otherCode"
   },
