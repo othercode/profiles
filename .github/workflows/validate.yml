@@ -323,17 +323,17 @@ jobs:
             fi
             echo "  ✓ Valid JSON"
 
-            # Must have hooks key
-            if ! jq -e ".hooks" "$hook_file" > /dev/null 2>&1; then
-              echo "::error file=$hook_file::Missing required 'hooks' key"
+            # Must have hooks or mod modules
+            if ! jq -e ".hooks or .modules" "$hook_file" > /dev/null 2>&1; then
+              echo "::error file=$hook_file::Missing required 'hooks' or 'modules' key"
               errors=$((errors + 1))
               continue
             fi
-            echo "  ✓ Has 'hooks' key"
+            echo "  ✓ Has 'hooks' or 'modules' key"
 
             # Validate known hook event names
             valid_events="SessionStart PreToolUse PostToolUse Stop"
-            events=$(jq -r '.hooks | keys[]' "$hook_file")
+            events=$(jq -r '.hooks // {} | keys[]' "$hook_file")
             for event in $events; do
               if ! echo "$valid_events" | grep -qw "$event"; then
                 echo "::warning file=$hook_file::Unknown hook event '$event' (valid: $valid_events)"
@@ -365,3 +365,38 @@ jobs:
           globs: |
             **/*.md
             !**/node_modules/**
+
+  test:
+    name: Test Plugins
+    runs-on: ubuntu-latest
+    env:
+      # Pinned: the plugin format changes between releases, so bump it on purpose.
+      CLAUDE_CODE_VERSION: "2.1.302"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+
+      - name: Install Claude Code
+        run: npm install -g "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+
+      # No --strict: the manifests leave out version on purpose, and strict fails on that warning.
+      # The marketplace check reads each plugin's manifest only; its skills, agents and MCP servers need their own run.
+      - name: Validate marketplace and plugins
+        run: |
+          claude plugin validate .
+          for p in plugins/*/; do claude plugin validate "$p"; done
+
+      - name: Test scripts
+        run: node --test plugins/*/statusline/*.test.mjs plugins/*/skills/*/scripts/*.test.mjs plugins/*/skills/*/scripts/*/*.test.mjs
+
+      # Runs every *.test.ts of the plugin's mods (mods/<name>/), with no sign-in or network.
+      - name: Test mods
+        run: claude plugin test plugins/sam
