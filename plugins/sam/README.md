@@ -1,6 +1,6 @@
 # sam
 
-SAM (Simulated Adaptive Matrix, from Mass Effect: Andromeda) is the base layer of Claude Code: answer style, the monitor band, the status line and web research.
+SAM (Simulated Adaptive Matrix, from Mass Effect: Andromeda) is the base layer of Claude Code: reminders, answer style, the monitor band, the status line and web research.
 
 | Component                     | Path                              | What it does                                                                                                                                  |
 |-------------------------------|-----------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
@@ -9,6 +9,35 @@ SAM (Simulated Adaptive Matrix, from Mass Effect: Andromeda) is the base layer o
 | Agent `web-search-researcher` | `agents/web-search-researcher.md` | Web research with quotes and links, outside the main context                                                                                  |
 | Status line                   | `statusline/statusline.mjs`       | Two lines: directory and git branch, then model, context, session time, compactions and rate limits                                           |
 | Mod `monitor-band`            | `mods/monitor-band/`              | One row above the prompt per Monitor task, drawn by kind (events, steps, state, value). `/sam:monitors [clear]` hides it or clears ended rows |
+| Mod `reminders`               | `mods/reminders/`                 | Adds a reminder to the user's prompt when the prompt matches its pattern. Profiles register their own with `$.sam.register`                 |
+
+## Reminders
+
+A reminder is a line in a `*.reminder` file: an extended regular expression, a tab, and the message Claude receives when the prompt matches it. The match ignores case. Lines that start with `#`, blank lines and lines with no message are skipped.
+
+```text
+# Before a deploy
+deploy|release<tab>Check the pipeline is green before you deploy.
+```
+
+`<tab>` stands for one tab character.
+
+SAM reads the `reminders/` folder of each source at every prompt of the user, in this order, and adds up every reminder that matches:
+
+1. The user: `~/.claude/reminders/`
+2. Each registered profile: `<plugin root>/reminders/`
+3. The project: `.claude/reminders/` of the folder where the session started
+
+Files in one folder load in alphabetical order. A folder that does not exist adds nothing. A notification, a message from another session or a scheduled prompt gets no reminder.
+
+A profile registers its plugin root from its own mod, and declares `sam` under `dependencies` in its `plugin.json`:
+
+```ts
+on('session.start', { isInteractive: [true, false] }, async ($, e, next) => {
+  await $.sam.register($.plugin.root)
+  return next(e)
+})
+```
 
 ## Install
 
@@ -33,4 +62,4 @@ Every hook and mod honors kill-switch environment variables: set any of them non
 | Variable       | Disables                         |
 |----------------|----------------------------------|
 | `SAM_NO_HOOKS` | everything below (master switch) |
-| `SAM_NO_MODS`  | mods (the monitor band)          |
+| `SAM_NO_MODS`  | mods (the monitor band and the reminders) |

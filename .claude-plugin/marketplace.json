@@ -9,7 +9,7 @@
     {
       "name": "sam",
       "source": "./plugins/sam",
-      "description": "SAM, the base layer for Claude Code: answer style, the monitor band, the status line and web research",
+      "description": "SAM, the base layer for Claude Code: reminders, answer style, the monitor band, the status line and web research",
       "category": "tooling",
       "tags": ["base", "output-style", "monitors", "statusline"]
     },
