@@ -1,6 +1,7 @@
 {
   "name": "prompt-engineering",
   "description": "Prompt Engineering — TDD-driven creation of skills, agents, and commands for Claude Code",
+  "dependencies": ["sam"],
   "author": {
     "name": "otherCode"
   }
