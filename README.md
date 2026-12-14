@@ -22,6 +22,8 @@ Install a profile:
 /plugin install <profile-name>@othercode
 ```
 
+Every profile depends on [`sam`](plugins/sam), so installing a profile also installs `sam`.
+
 ## Update
 
 Profiles are distributed as a mono-repo marketplace. To pull the latest versions of all profiles:
@@ -38,10 +40,11 @@ Profiles are distributed as a mono-repo marketplace. To pull the latest versions
 /plugin uninstall <profile-name>@othercode
 ```
 
-## Available profiles
+## Available plugins
 
-| Profile | Stack | Install |
+| Plugin | Stack | Install |
 |---------|-------|---------|
+| [`sam`](plugins/sam) | The base every profile depends on: reminders, answer style, monitor band, status line, web research | `/plugin install sam@othercode` |
 | `laravel-engineering` | PHP, Laravel, Vue.js | `/plugin install laravel-engineering@othercode` |
 | `django-engineering` | Python, Django, DRF | `/plugin install django-engineering@othercode` |
 | `prompt-engineering` | Claude Code skills, agents, commands | `/plugin install prompt-engineering@othercode` |
@@ -65,13 +68,14 @@ Add this to your project's `.claude/settings.json` to auto-suggest profiles for 
 
 ## Philosophy
 
-Each profile is self-contained. No shared base, no cross-profile dependencies. The same concept (e.g. commenting style) may exist in multiple profiles with stack-specific rules and examples — that's intentional.
+`sam` is the base: it brings the capabilities every profile builds on, such as reminders, and on its own it adds no stack-specific behavior. Every profile depends on `sam`. A profile may also depend on another profile. The same concept (e.g. commenting style) may exist in multiple profiles with stack-specific rules and examples — that's intentional.
 
-A profile provides three layers:
+A profile provides these layers:
 
 - **Persona** (hook) — sets the engineering mindset on startup
 - **Skills** (auto-triggered) — specific conventions with code examples, activated by context
 - **Commands** (user-invoked) — multi-step workflows triggered explicitly
+- **Reminders** (through `sam`) — a text added to the user's prompt when it matches a pattern
 
 ## Creating a new profile
 
@@ -81,12 +85,26 @@ plugins/<name>/
 │   └── plugin.json
 ├── commands/
 ├── agents/
+├── reminders/
+│   └── <topic>.reminder
 ├── skills/
 │   └── <skill-name>/
 │       └── SKILL.md
 └── hooks/
     └── hooks.json
 ```
+
+Declare `sam` in `plugin.json`, and leave out `version`: every pushed commit is a new version.
+
+```json
+{
+  "name": "<name>",
+  "description": "...",
+  "dependencies": ["sam"]
+}
+```
+
+To add reminders, put `*.reminder` files in `reminders/` and register the plugin root with `sam` from a mod. The format and the registration call are in the [`sam` README](plugins/sam/README.md#reminders).
 
 Skills follow the naming convention `<verb>-<target>` (e.g. `writing-tests`, `commenting-code`, `implementing-domain-events`).
 

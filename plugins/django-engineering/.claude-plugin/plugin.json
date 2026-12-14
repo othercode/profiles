@@ -1,6 +1,7 @@
 {
   "name": "django-engineering",
   "description": "Django Engineering — conventions, workflows, and automation for Django + DRF development",
+  "dependencies": ["sam"],
   "author": {
     "name": "otherCode"
   }

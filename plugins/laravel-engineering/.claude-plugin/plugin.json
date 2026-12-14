@@ -1,6 +1,7 @@
 {
   "name": "laravel-engineering",
   "description": "Laravel Engineering — conventions, workflows, and automation for Laravel + Vue.js development",
+  "dependencies": ["sam"],
   "author": {
     "name": "otherCode"
   }
