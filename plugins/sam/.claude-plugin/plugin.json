@@ -1,0 +1,11 @@
+{
+  "name": "sam",
+  "description": "SAM, the base layer for Claude Code: answer style, the monitor band, the status line and web research.",
+  "author": {
+    "name": "otherCode"
+  },
+  "license": "MIT",
+  "keywords": ["base", "output-style", "monitors", "statusline", "agents"],
+  "repository": "https://github.com/othercode/profiles",
+  "homepage": "https://github.com/othercode/profiles/tree/master/plugins/sam"
+}

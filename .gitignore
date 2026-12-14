@@ -16,3 +16,7 @@ node_modules/
 .claude/
 .omc/
 .serena/
+
+# Written by Claude Code when it loads a mod from --plugin-dir
+tsconfig.json
+.claude-plugin/types/
