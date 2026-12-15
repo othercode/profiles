@@ -72,7 +72,6 @@ Add this to your project's `.claude/settings.json` to auto-suggest profiles for 
 
 A profile provides these layers:
 
-- **Persona** (hook) — sets the engineering mindset on startup
 - **Skills** (auto-triggered) — specific conventions with code examples, activated by context
 - **Commands** (user-invoked) — multi-step workflows triggered explicitly
 - **Reminders** (through `sam`) — a text added to the user's prompt when it matches a pattern
@@ -108,7 +107,7 @@ To add reminders, put `*.reminder` files in `reminders/` and register the plugin
 
 Skills follow the naming convention `<verb>-<target>` (e.g. `writing-tests`, `commenting-code`, `implementing-domain-events`).
 
-Skill descriptions must be trigger-only — describe **when** to activate, never summarize what the skill contains.
+Skill descriptions say what the skill does and when to use it, in the third person. They do not list the steps of the workflow.
 
 After creating the plugin structure, add an entry to `.claude-plugin/marketplace.json` and validate:
 

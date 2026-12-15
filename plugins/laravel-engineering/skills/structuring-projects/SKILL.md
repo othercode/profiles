@@ -174,6 +174,14 @@ Example: `CustomerRelationshipManagement` → prefix `crm_` → tables `crm_cont
 
 ---
 
+## A new endpoint
+
+Create, in order: migration, model, repository, use case, form request, controller and test.
+
+## Review
+
+Check for N+1 queries, missing type declarations, Eloquent calls outside repositories and untested paths.
+
 ## Common Mistakes
 
 | Mistake | Fix |

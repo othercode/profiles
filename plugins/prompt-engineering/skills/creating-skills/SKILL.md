@@ -111,17 +111,16 @@ skills/
 - Only two fields supported: `name` and `description`
 - Max 1024 characters total
 - `name`: Use letters, numbers, and hyphens only (no parentheses, special chars)
-- `description`: Third-person, describes ONLY when to use (NOT what it does)
-  - Start with "Use when..." to focus on triggering conditions
-  - Include specific symptoms, situations, and contexts
-  - **NEVER summarize the skill's process or workflow** (see Description Guidelines section for why)
+- `description`: third person; says what the skill does and when to use it
+  - Include specific triggers, symptoms and contexts
+  - Do not list the steps of the workflow (see Description Guidelines for why)
   - Keep under 500 characters if possible
 
 ```markdown
 ---
 ---
 name: Skill-Name-With-Hyphens
-description: Use when [specific triggering conditions and symptoms]
+description: <What it does>. Use when <specific triggering conditions and symptoms>.
 ---
 
 # Skill Name
@@ -165,15 +164,15 @@ Concrete results
 
 **Purpose:** Claude reads description to decide which skills to load for a given task. Make it answer: "Should I read this skill right now?"
 
-**Format:** Start with "Use when..." to focus on triggering conditions
+**Format:** what the skill does, then when to use it: "<What it does>. Use when <triggers>."
 
-**CRITICAL: Description = When to Use, NOT What the Skill Does**
+**CRITICAL: Say what, never list the workflow steps**
 
-The description should ONLY describe triggering conditions. Do NOT summarize the skill's process or workflow in the description.
+The description says what the skill does and when to use it. It does not list the steps of the skill's process or workflow.
 
 **Why this matters:** Testing revealed that when a description summarizes the skill's workflow, Claude may follow the description instead of reading the full skill content. A description saying "code review between tasks" caused Claude to do ONE review, even though the skill body clearly showed TWO reviews (spec compliance then code quality).
 
-When the description was changed to just "Use when executing implementation plans with independent tasks" (no workflow summary), Claude correctly read the full skill and followed the two-stage review process.
+When the description was changed to "Runs implementation plans with one subagent per task. Use when executing a plan with independent tasks in the current session." (no workflow steps), Claude correctly read the full skill and followed the two-stage review process.
 
 **The trap:** Descriptions that summarize workflow create a shortcut Claude will take. The skill body becomes documentation Claude skips.
 
@@ -187,13 +186,13 @@ description: Use when executing plans - dispatches subagent per task with code r
 
 description: Use for TDD - write test first, watch it fail, write minimal code, refactor
 
-# ✅ GOOD: Just triggering conditions, no workflow summary
+# ✅ GOOD: What it does and when, no workflow steps
 
-description: Use when executing implementation plans with independent tasks in the current session
+description: Runs implementation plans with one subagent per task. Use when executing a plan with independent tasks in the current session.
 
-# ✅ GOOD: Triggering conditions only
+# ✅ GOOD: What it does and when
 
-description: Use when implementing any feature or bugfix, before writing implementation code
+description: Enforces test-first development. Use when implementing any feature or bugfix, before writing implementation code.
 ```text
 
 **Content:**
@@ -203,7 +202,7 @@ description: Use when implementing any feature or bugfix, before writing impleme
 - Keep triggers technology-agnostic unless the skill itself is technology-specific
 - If skill is technology-specific, make that explicit in the trigger
 - Write in third person (injected into system prompt)
-- **NEVER summarize the skill's process or workflow**
+- **Never list the steps of the skill's process or workflow**
 
 ```yaml
 
@@ -219,13 +218,13 @@ description: I can help you with async tests when they're flaky
 
 description: Use when tests use setTimeout/sleep and are flaky
 
-# ✅ GOOD: Starts with "Use when", describes problem, no workflow
+# ✅ GOOD: Says what and when, describes the problem, no workflow steps
 
-description: Use when tests have race conditions, timing dependencies, or pass/fail inconsistently
+description: Fixes flaky async tests. Use when tests have race conditions, timing dependencies, or pass/fail inconsistently.
 
 # ✅ GOOD: Technology-specific skill with explicit trigger
 
-description: Use when using React Router and handling authentication redirects
+description: Handles authentication redirects in React Router. Use when using React Router and handling authentication redirects.
 ```text
 
 ### 2. Keyword Coverage
@@ -644,7 +643,7 @@ Deploying untested skills = deploying untested code. It's a violation of quality
 
 - [ ] Name uses only letters, numbers, hyphens (no parentheses/special chars)
 - [ ] YAML frontmatter with only name and description (max 1024 chars)
-- [ ] Description starts with "Use when..." and includes specific triggers/symptoms
+- [ ] Description says what the skill does and when to use it, with specific triggers or symptoms
 - [ ] Description written in third person
 - [ ] Keywords throughout for search (errors, symptoms, tools)
 - [ ] Clear overview with core principle
