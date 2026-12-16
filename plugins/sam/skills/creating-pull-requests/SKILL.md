@@ -19,10 +19,10 @@ Adapted from the `create-pull-request` skill of [CodelyTV/agent-harness](https:/
 
 ## Platform
 
-1. Read the remote with `git remote -v`. Use `gh` for GitHub and `glab` for GitLab. For another host, ask the user.
+1. Read the remote with `git remote -v`. For GitHub, read [`references/github.md`](references/github.md); for GitLab, read [`references/gitlab.md`](references/gitlab.md). Read it before you plan the evidence: it says how to upload files. For another host, ask the user.
 2. Before you use a flag, read the help of the command, such as `gh pr create --help` or `glab mr create --help`. Never guess a flag.
-3. Find the template of the repository: `.github/pull_request_template.md` (or a file in `.github/PULL_REQUEST_TEMPLATE/`) on GitHub, a file in `.gitlab/merge_request_templates/` on GitLab. If there are several, ask which one.
-4. Write the body to a file outside the repository, for example `"$TMPDIR/pr-body.md"`, and pass it to the CLI from that file. A body passed inline skips the template of the repository.
+3. Find the template of the repository, in the place the platform reference names. If there are several, ask which one.
+4. Write the body to a file outside the repository, for example `"$TMPDIR/pr-body.md"`, and pass it to the CLI from that file, as the platform reference shows.
 
 ## Mode
 
@@ -47,19 +47,20 @@ If the user asks for the full mode in a repository with no template, use [`refer
 
 The evidence proves the change that "Why" describes, so a reviewer sees it without running the code.
 
+- Produce the evidence yourself: take the screenshots, record the flow, run the requests. Never ask the user to provide it. If a tool you need is missing, say which one and ask.
 - Capture the main change, not a side effect of it. For a fix, the "before" with the failure matters most: capture it in the form that shows it (a console error, a response, a tool result).
 - Pick the format for the kind of change. A pull request can need more than one:
-  - **Visual change** (pages, emails, copies, images): screenshots of each side, with the same viewport and crop. On the web, capture desktop (1440 px) and mobile (390 px).
+  - **Visual change** (pages, emails, copies, images): screenshots of each side, with the same viewport and crop. On the web, capture desktop (1440 px) and mobile (390 px). Give every screenshot an opaque background: flatten a transparent image onto white, or it is unreadable on a dark theme.
   - **Flow** (several steps or an interaction): a short video or GIF. Read [`references/video-recording.md`](references/video-recording.md) before you record.
   - **Behavior with no visual change** (tools, API endpoints, scripts): the same input on each side and the output of each side, in code blocks, trimmed to the relevant fields.
   - **Architecture change** (how components call each other, a decision or routing flow, the order of calls, the dependencies between modules): a Before and an After Mermaid diagram. Read [`references/architecture-diagrams.md`](references/architecture-diagrams.md) before you draw.
 - Start the section with one line that says where each side comes from: the base commit, the branch, the environment and the shared input. Then the main change first, then scenarios and variants, each with a `###` heading and one sentence that says what to look at.
-- Delete the section only if nobody can observe the change outside the tests and the architecture does not change (config, CI, docs, tests, a refactor inside one component).
+- Delete the section only if nobody can observe the change outside the tests and the architecture does not change (config, CI, docs, tests, a refactor inside one component). A template that says to delete the sections that do not apply never removes the evidence of a visible change.
 - Keep the files in a temporary folder such as `"$TMPDIR/pr-evidence"`. Never commit them.
 
 ## Attach files
 
-- Upload screenshots and videos with the CLI's own upload option, if it has one (read its help). If it has none, ask the user how to attach them.
+- Upload screenshots and videos with the method of the platform reference. Ask the user how to attach them only if the platform has no method.
 - After the upload, read the body back with the CLI and check three things: no local path remains, each video sits under its sentence, and each diagram renders.
 
 ## After new commits
