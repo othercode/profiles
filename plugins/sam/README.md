@@ -1,6 +1,6 @@
 # sam
 
-SAM (Simulated Adaptive Matrix, from Mass Effect: Andromeda) is the base layer of Claude Code: reminders, answer style, the monitor band, the status line and web research.
+SAM (Simulated Adaptive Matrix, from Mass Effect: Andromeda) is the base layer of Claude Code: reminders, answer style, the monitor band, the status line, web research and pull request drafts.
 
 | Component                     | Path                              | What it does                                                                                                                                  |
 |-------------------------------|-----------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------|

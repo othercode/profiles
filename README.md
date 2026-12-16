@@ -1,12 +1,12 @@
 # Profiles
 
-Engineering profiles for Claude Code — stack-specific conventions, workflows, and automation by [otherCode](https://github.com/othercode).
+Engineering profiles for Claude Code: stack-specific conventions, workflows, and automation by [otherCode](https://github.com/othercode).
 
 ## What this is
 
 A Claude Code plugin marketplace containing opinionated engineering profiles. Each profile packages the conventions, patterns, and automation for a specific technology stack.
 
-Profiles don't teach Claude what a framework is — it already knows. Instead, they encode **your decisions**: how you structure code, what patterns to follow, what to avoid, and how to automate enforcement.
+Profiles don't teach Claude what a framework is, because it already knows. Instead, they encode **your decisions**: how you structure code, what patterns to follow, what to avoid, and how to automate enforcement.
 
 ## Install
 
@@ -26,13 +26,11 @@ Every profile depends on [`sam`](plugins/sam), so installing a profile also inst
 
 ## Update
 
-Profiles are distributed as a mono-repo marketplace. To pull the latest versions of all profiles:
+Update a plugin to the latest commit, then restart Claude Code:
 
 ```sh
-/plugin marketplace update othercode
+claude plugin update <plugin-name>@othercode
 ```
-
-> **Note:** Do not use `/plugin update <profile-name>` for individually installed profiles — that only works for plugins with external sources (separate GitHub repos). Mono-repo plugins update through the marketplace.
 
 ## Uninstall
 
@@ -44,8 +42,8 @@ Profiles are distributed as a mono-repo marketplace. To pull the latest versions
 
 | Plugin | Stack | Install |
 |---------|-------|---------|
-| [`sam`](plugins/sam) | The base every profile depends on: reminders, answer style, monitor band, status line, web research | `/plugin install sam@othercode` |
-| `laravel-engineering` | PHP, Laravel, Vue.js | `/plugin install laravel-engineering@othercode` |
+| [`sam`](plugins/sam) | The base every profile depends on: reminders, answer style, monitor band, status line, web research, pull request drafts | `/plugin install sam@othercode` |
+| `laravel-engineering` | PHP, Laravel, Inertia | `/plugin install laravel-engineering@othercode` |
 | `django-engineering` | Python, Django, DRF | `/plugin install django-engineering@othercode` |
 | `prompt-engineering` | Claude Code skills, agents, commands | `/plugin install prompt-engineering@othercode` |
 
@@ -68,13 +66,13 @@ Add this to your project's `.claude/settings.json` to auto-suggest profiles for 
 
 ## Philosophy
 
-`sam` is the base: it brings the capabilities every profile builds on, such as reminders, and on its own it adds no stack-specific behavior. Every profile depends on `sam`. A profile may also depend on another profile. The same concept (e.g. commenting style) may exist in multiple profiles with stack-specific rules and examples — that's intentional.
+`sam` is the base: it brings the capabilities every profile builds on, such as reminders, and on its own it adds no stack-specific behavior. Every profile depends on `sam`. A profile may also depend on another profile. The same concept (e.g. commenting style) may exist in multiple profiles with stack-specific rules and examples, and that is intentional.
 
 A profile provides these layers:
 
-- **Skills** (auto-triggered) — specific conventions with code examples, activated by context
-- **Commands** (user-invoked) — multi-step workflows triggered explicitly
-- **Reminders** (through `sam`) — a text added to the user's prompt when it matches a pattern
+- **Skills** (auto-triggered): specific conventions with code examples, activated by context
+- **Commands** (user-invoked): multi-step workflows triggered explicitly
+- **Reminders** (through `sam`): a text added to the user's prompt when it matches a pattern
 
 ## Creating a new profile
 
