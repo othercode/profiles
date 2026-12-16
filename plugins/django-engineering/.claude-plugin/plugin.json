@@ -1,6 +1,6 @@
 {
   "name": "django-engineering",
-  "description": "Django Engineering — conventions, workflows, and automation for Django + DRF development",
+  "description": "Writes Django and DRF code and pytest tests with layer, style and testing rules",
   "dependencies": ["sam"],
   "author": {
     "name": "otherCode"
