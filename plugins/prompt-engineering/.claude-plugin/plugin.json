@@ -1,6 +1,6 @@
 {
   "name": "prompt-engineering",
-  "description": "Prompt Engineering — TDD-driven creation of skills, agents, and commands for Claude Code",
+  "description": "Writes and evaluates prompts for OpenAI and Anthropic models, and Claude Code skills and subagents",
   "dependencies": ["sam"],
   "author": {
     "name": "otherCode"

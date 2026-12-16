@@ -45,7 +45,7 @@ claude plugin update <plugin-name>@othercode
 | [`sam`](plugins/sam) | The base every profile depends on: reminders, answer style, monitor band, status line, web research, pull request drafts | `/plugin install sam@othercode` |
 | `laravel-engineering` | PHP, Laravel, Inertia | `/plugin install laravel-engineering@othercode` |
 | `django-engineering` | Python, Django, DRF | `/plugin install django-engineering@othercode` |
-| `prompt-engineering` | Claude Code skills, agents, commands | `/plugin install prompt-engineering@othercode` |
+| `prompt-engineering` | Prompts for OpenAI and Anthropic, Claude Code skills and subagents, evals | `/plugin install prompt-engineering@othercode` |
 
 ## Per-project setup
 
