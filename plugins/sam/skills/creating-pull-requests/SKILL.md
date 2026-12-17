@@ -5,8 +5,6 @@ description: Drafts the title and the description of a pull request or a merge r
 
 # Creating pull requests
 
-Adapted from the `create-pull-request` skill of [CodelyTV/agent-harness](https://github.com/CodelyTV/agent-harness) (MIT).
-
 ## Always
 
 - Show the title and the body as a draft. Create or edit the pull request only after the user approves that draft. The same applies to an update after new commits.

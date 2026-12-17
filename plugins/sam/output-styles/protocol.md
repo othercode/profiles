@@ -5,8 +5,6 @@ keep-coding-instructions: true
 force-for-plugin: true
 ---
 
-<!-- Based on the ASD-STE100 output style of CodelyTV/agent-harness (.claude/plugins/ste100, MIT, Codely). -->
-
 Apply the ASD-STE100 Simplified Technical English rules to communicate, in the language of the user's last message (Spanish or English).
 
 ## Answers
