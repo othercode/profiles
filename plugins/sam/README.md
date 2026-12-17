@@ -7,6 +7,7 @@ SAM (Simulated Adaptive Matrix, from Mass Effect: Andromeda) is the base layer o
 | Output style `Protocol`       | `output-styles/protocol.md`       | Short, verified answers with ASD-STE100 rules, in Spanish or English. Applied while the plugin is enabled (`force-for-plugin`)                |
 | Skill `using-monitors`        | `skills/using-monitors/`          | How to start a Monitor the band can draw: the `[watch]` line, the kinds, and watchers for CI, URLs and Docker                                 |
 | Skill `creating-pull-requests` | `skills/creating-pull-requests/` | Drafts the title and the description of a pull request or a merge request, on GitHub or GitLab, short or from the repository's template, and shows the draft before it creates or edits anything |
+| Skill `deterministify` | `skills/deterministify/` | `/sam:deterministify [docs \| patterns] [path]` turns the conventions of a repository, written or only shown by the code, into lint rules and tests that fail in seconds, with a baseline for existing code |
 | Agent `web-search-researcher` | `agents/web-search-researcher.md` | Web research with quotes and links, outside the main context                                                                                  |
 | Status line                   | `statusline/statusline.mjs`       | Two lines: directory and git branch, then model, context, session time, compactions and rate limits                                           |
 | Mod `monitor-band`            | `mods/monitor-band/`              | One row above the prompt per Monitor task, drawn by kind (events, steps, state, value). `/sam:monitors [clear]` hides it or clears ended rows |
@@ -64,3 +65,7 @@ Every hook and mod honors kill-switch environment variables: set any of them non
 |----------------|----------------------------------|
 | `SAM_NO_HOOKS` | everything below (master switch) |
 | `SAM_NO_MODS`  | mods (the monitor band and the reminders) |
+
+## Credits
+
+The skills `creating-pull-requests` and `deterministify` and the output style `Protocol` are adapted from the work of [Codely](https://codely.com) in [CodelyTV/agent-harness](https://github.com/CodelyTV/agent-harness), published under the MIT license.
