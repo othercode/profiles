@@ -1,6 +1,6 @@
 {
   "name": "laravel-engineering",
-  "description": "Laravel Engineering — conventions, workflows, and automation for Laravel + Vue.js development",
+  "description": "Writes Laravel code and Pest tests on the laravel-domain-driven architecture: contexts, aggregates, events, specifications and Inertia",
   "dependencies": ["sam"],
   "author": {
     "name": "otherCode"
